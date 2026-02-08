@@ -1,0 +1,93 @@
+<html>
+     <head>
+          <title>Valentine's day</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background-color: #ffe6ec;
+  text-align: center;
+  margin-top: 80px;
+}
+
+h1 {
+  color: #d6336c;
+}
+
+input {
+  padding: 10px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 16px;
+  background-color: #ff4d6d;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+button:hover {
+  background-color: #e63956;
+}
+
+#result {
+  margin-top: 20px;
+  font-size: 20px;
+  color: #b5179e;
+}
+
+/* Класа што ќе ја додаваме кога има нова порака */
+.animate-msg {
+  animation: popBounce 0.6s ease;
+}
+
+@keyframes popBounce {
+  0%   { opacity: 0; transform: scale(0.85); }
+  60%  { opacity: 1; transform: scale(1.08); }
+  80%  { transform: scale(0.98); }
+  100% { transform: scale(1); }
+}
+
+
+
+</style>
+
+  </head>
+
+<body>
+<h1> Welcome to Izabela’s first page — made with love ❤️  </h>
+    <p> Write your name </p>
+<input type="text" placeholder="Your name" id="nameInput">
+<button id="genBtn"> Generate ❤️ </button>
+<p id="result"></p>
+<script>
+   const btn = document.getElementById("genBtn");
+const input = document.getElementById("nameInput");
+const result = document.getElementById("result");
+
+const messages = [
+"with you, everything makes more sense 💕",
+"you are my favorite person 😊❤️",
+"you are the reason for my smile ✨",
+"everything is more beautiful with you ❤️",
+"you are my heart +1 ❤️",
+"with you, even an ordinary day is Valentine’s Day ✨"
+];
+
+btn.onclick = function () {
+const name=input.value;
+const randomIndex = Math.floor(Math.random() * messages.length);
+const msg=messages[randomIndex];
+result.textContent = name + ", "+msg;
+result.classList.remove("animate-msg");
+void result.offsetWidth; 
+result.classList.add("animate-msg");
+
+};
+</script>
+</body>
